@@ -2309,10 +2309,10 @@
     <div class="nav-links">
       <a class="nav-link" href="#how-we-save-you">Meet Cactus</a>
       <a class="nav-link" href="#how-it-works">Onboarding</a>
-      <!-- LOG IN — the href is already correct for launch day. While
-           PORTAL_LIVE is false in the script below, a click is intercepted
-           and shows the "coming soon" notice instead of navigating. Flip
-           that one constant to true when portal.shipcactus.com is up. -->
+      <!-- LOG IN — goes straight to the client portal, which is live.
+           PORTAL_LIVE in the script below is the switch: set it back to
+           false and a click shows the "coming soon" notice instead of
+           navigating (for use if the portal ever has to come down). -->
       <a class="nav-link nav-login" href="https://portal.shipcactus.com">Log in</a>
     </div>
     <a href="#contact" class="nav-cta">Get pricing</a>
@@ -2949,7 +2949,8 @@
     </div>
   </div>
 
-  <!-- shown in place of the portal while it is still in development -->
+  <!-- dormant while PORTAL_LIVE is true: the notice shown in place of the
+       portal whenever it is not available -->
   <div class="lead-veil" id="portalVeil" role="dialog" aria-modal="true"
        aria-labelledby="portalTitle" aria-hidden="true">
     <div class="lead-box lead-box-sm">
@@ -3223,9 +3224,10 @@
       matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) set(false) })
     })()
 
-    // ---- portal login: notice while the portal is still in development
+    // ---- portal login: the portal is live, so Log in navigates normally.
+    //      Set PORTAL_LIVE to false to show the "coming soon" notice instead.
     ;(() => {
-      const PORTAL_LIVE = false    // <-- flip to true once portal.shipcactus.com is up
+      const PORTAL_LIVE = true     // portal.shipcactus.com is up (live since 2026-11-27)
       if (PORTAL_LIVE) return
       const veil = document.getElementById('portalVeil')
       const links = [...document.querySelectorAll('.nav-login')]
